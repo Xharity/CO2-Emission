@@ -1,0 +1,4 @@
+expression DataFolder = "C:\Users\BUSINESS-ANALSYT\Downloads\CY DATA\CO2 Emission\Project\data\model\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 77b04bc2-5865-4656-b5ea-3472363d652c
+
+	annotation PBI_ResultType = Text

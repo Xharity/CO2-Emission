@@ -1,0 +1,111 @@
+table Groups
+	lineageTag: 4c0a1e49-f402-43d5-814d-7ed3b592708b
+
+	measure 'Group Share Of CO2' = SUM ( Groups[share_co2] )
+		formatString: 0%
+		displayFolder: Fairness
+		lineageTag: 6d3f7c23-66b4-4a0a-bf39-af56cf9ad3f9
+
+	measure 'Group Share Of People' = SUM ( Groups[share_population] )
+		formatString: 0%
+		displayFolder: Fairness
+		lineageTag: b189fa2d-5e3b-491f-a7d9-397d94d5828f
+
+	measure 'Group Per Person' = SUM ( Groups[per_capita] )
+		formatString: 0.0
+		displayFolder: Fairness
+		lineageTag: 46449750-0dbe-4094-82af-3f2ad27f7d2c
+
+	measure 'High Income Per Person' = CALCULATE ( [Group Per Person], Groups[group_name] = "High income" )
+		formatString: 0.0 "tonnes"
+		displayFolder: Fairness
+		lineageTag: e469fb6c-2cc9-4214-95e5-590e139afe74
+
+	measure 'Low Income Per Person' = CALCULATE ( [Group Per Person], Groups[group_name] = "Low income" )
+		formatString: 0.0 "tonnes"
+		displayFolder: Fairness
+		lineageTag: 385550d4-b2a4-48cf-b375-950595c88c68
+
+	column group_name
+		dataType: string
+		lineageTag: 0ac14d58-87e4-4ef9-a574-2cc5b704f330
+		summarizeBy: none
+		sourceColumn: group_name
+		sortByColumn: group_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column group_type
+		dataType: string
+		lineageTag: c725a392-77b4-430f-8c7b-3a07ab81e19c
+		summarizeBy: none
+		sourceColumn: group_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column group_order
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 73294485-481e-463e-bea1-95f5f95aed1a
+		summarizeBy: none
+		sourceColumn: group_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column co2_mt
+		dataType: double
+		formatString: #,0
+		lineageTag: 4aad202e-db5c-4b69-b601-3dd966bd3aba
+		summarizeBy: none
+		sourceColumn: co2_mt
+
+		annotation SummarizationSetBy = Automatic
+
+	column population_m
+		dataType: double
+		formatString: #,0
+		lineageTag: e1fdc8b7-aa0e-42be-b4e4-77ab6e0983d6
+		summarizeBy: none
+		sourceColumn: population_m
+
+		annotation SummarizationSetBy = Automatic
+
+	column per_capita
+		dataType: double
+		formatString: 0.0
+		lineageTag: bfe6c7f0-cfd3-4b63-b556-daf7871010aa
+		summarizeBy: none
+		sourceColumn: per_capita
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_co2
+		dataType: double
+		formatString: 0%
+		lineageTag: 8aac403d-0390-4eb6-a3b2-628888c583ba
+		summarizeBy: none
+		sourceColumn: share_co2
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_population
+		dataType: double
+		formatString: 0%
+		lineageTag: 896b9da4-67e8-4b0d-937c-e8dc2249425e
+		summarizeBy: none
+		sourceColumn: share_population
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Groups = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "groups.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"group_name", type text}, {"group_type", type text}, {"group_order", Int64.Type}, {"co2_mt", type number}, {"population_m", type number}, {"per_capita", type number}, {"share_co2", type number}, {"share_population", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

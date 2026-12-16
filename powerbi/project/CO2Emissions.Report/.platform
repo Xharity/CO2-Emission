@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "CO2Emissions"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a9d8c368-57a3-4f40-b54c-ce18b116470f"
+  }
+}

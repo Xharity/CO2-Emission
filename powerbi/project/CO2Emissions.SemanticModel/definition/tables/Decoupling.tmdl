@@ -1,0 +1,88 @@
+table Decoupling
+	lineageTag: c664a112-d049-4a64-b981-eedf457aee73
+
+	measure 'Countries Compared' = COUNTROWS ( Decoupling )
+		formatString: #,0
+		displayFolder: Economy
+		lineageTag: a19e452b-2d69-453c-af99-63a844e0a4ed
+
+	measure 'Grew And Cut' = CALCULATE ( COUNTROWS ( Decoupling ), Decoupling[outcome] = "Economy grew, CO2 fell" )
+		formatString: #,0
+		displayFolder: Economy
+		lineageTag: d76c3b71-9dcd-43db-a284-dd296d460236
+
+	measure 'Grew Both' = CALCULATE ( COUNTROWS ( Decoupling ), Decoupling[outcome] = "Economy grew, CO2 rose" )
+		formatString: #,0
+		displayFolder: Economy
+		lineageTag: 48c8f3ef-ed43-4558-b9cf-acc5b161ce84
+
+	measure 'CO2 Change 2005 To 2018' = SUM ( Decoupling[co2_change] )
+		formatString: +0%;-0%
+		displayFolder: Economy
+		lineageTag: 738854ac-02cc-4d33-9885-0dfc1ba10de7
+
+	column country
+		dataType: string
+		lineageTag: a14925b8-c23d-4a43-85d3-5c5dbfdc618e
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column gdp_change
+		dataType: double
+		formatString: 0%
+		lineageTag: 47467d53-83ba-46d0-a71b-1ea93d536b7a
+		summarizeBy: none
+		sourceColumn: gdp_change
+
+		annotation SummarizationSetBy = Automatic
+
+	column co2_change
+		dataType: double
+		formatString: 0%
+		lineageTag: 289cfd4e-e7d5-4753-a451-e997bd3d47a7
+		summarizeBy: none
+		sourceColumn: co2_change
+
+		annotation SummarizationSetBy = Automatic
+
+	column outcome
+		dataType: string
+		lineageTag: 8e3db14b-959e-4178-93dc-77aa73c22575
+		summarizeBy: none
+		sourceColumn: outcome
+		sortByColumn: outcome_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column outcome_order
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: a2f96624-15b4-45b2-bb33-89b8cdfc58e8
+		summarizeBy: none
+		sourceColumn: outcome_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column cut_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 916f266d-c0be-4fc8-8746-cee9205b8d72
+		summarizeBy: none
+		sourceColumn: cut_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Decoupling = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "decoupling.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"country", type text}, {"gdp_change", type number}, {"co2_change", type number}, {"outcome", type text}, {"outcome_order", Int64.Type}, {"cut_rank", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

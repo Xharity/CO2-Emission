@@ -1,0 +1,3 @@
+relationship bc174689-ca16-4696-ac92-c8fb540de5f8
+	fromColumn: Decoupling.country
+	toColumn: Countries.country

@@ -1,0 +1,95 @@
+{
+  "name": "CarbonEvergreenClear.json",
+  "dataColors": [
+    "#2E6F67",
+    "#C8553D",
+    "#9DC3BC",
+    "#0F3D3E",
+    "#8E2F1F",
+    "#6E9E97"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#16302F",
+  "tableAccent": "#C8553D",
+  "textClasses": {
+    "label": {
+      "fontFace": "Aptos, 'Segoe UI', sans-serif",
+      "color": "#16302F",
+      "fontSize": 12
+    },
+    "title": {
+      "fontFace": "Aptos, 'Segoe UI', sans-serif",
+      "color": "#16302F",
+      "fontSize": 16
+    },
+    "callout": {
+      "fontFace": "Aptos, 'Segoe UI', sans-serif",
+      "color": "#16302F",
+      "fontSize": 24
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#B9CBC6"
+              }
+            },
+            "radius": 12,
+            "width": 1
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ],
+        "padding": [
+          {
+            "top": 12,
+            "bottom": 8,
+            "left": 14,
+            "right": 14
+          }
+        ],
+        "valueAxis": [
+          {
+            "gridlineColor": {
+              "solid": {
+                "color": "#C9D7D3"
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": "#16302F"
+              }
+            }
+          }
+        ],
+        "categoryAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#16302F"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

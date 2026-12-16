@@ -1,0 +1,230 @@
+table Countries
+	lineageTag: 75d3040d-1d28-427c-ac8c-742edc0b6cf2
+
+	measure 'Countries Reporting' = COUNTROWS ( Countries )
+		formatString: #,0
+		displayFolder: Countries
+		lineageTag: a361bcdd-70dd-42df-a29f-d807ea3c11c7
+
+	measure 'CO2 Million Tonnes' = SUM ( Countries[co2_mt] )
+		formatString: #,0
+		displayFolder: Countries
+		lineageTag: f5ee12fc-d548-4910-b516-f859ff93067d
+
+	measure 'Share Of World CO2' = SUM ( Countries[share_2021] )
+		formatString: 0%
+		displayFolder: Countries
+		lineageTag: ab29e7a4-564a-46c6-86d1-e1ab47b5c8a2
+
+	measure 'Share Of Historical CO2' = SUM ( Countries[share_cumulative] )
+		formatString: 0%
+		displayFolder: Countries
+		lineageTag: b1a9b11f-653f-4305-8cd5-e6b45f73964e
+
+	measure 'Per Person' = SUM ( Countries[per_capita] )
+		formatString: 0.0
+		displayFolder: Countries
+		lineageTag: 3e388aaa-384d-4c28-bbcc-77f91cd4f26f
+
+	measure 'China Share 2021' = CALCULATE ( [Share Of World CO2], Countries[country] = "China" )
+		formatString: 0%
+		displayFolder: Countries
+		lineageTag: 78724c09-714d-4eed-b6ca-0230fbaca105
+
+	measure 'US Share Of History' = CALCULATE ( [Share Of Historical CO2], Countries[country] = "United States" )
+		formatString: 0%
+		displayFolder: Countries
+		lineageTag: 38b26032-8ad7-4803-a5ca-b0851da39da2
+
+	measure 'Top 10 Share 2021' = CALCULATE ( [Share Of World CO2], Countries[top10_2021] = TRUE () )
+		formatString: 0%
+		displayFolder: Countries
+		lineageTag: e73bd9f9-4864-41d1-b911-f40576ae435d
+
+	measure 'India Share 2021' = CALCULATE ( [Share Of World CO2], Countries[country] = "India" )
+		formatString: 0%
+		displayFolder: Countries
+		lineageTag: 053d6484-0142-4b05-87be-c86622ee433b
+
+	measure 'Nigeria Per Person' = CALCULATE ( [Per Person], Countries[country] = "Nigeria" )
+		formatString: 0.0 "tonnes"
+		displayFolder: Countries
+		lineageTag: 3a9a8932-e284-43da-81a6-9c9a895f1acb
+
+	column country
+		dataType: string
+		lineageTag: 7a946596-f5f3-4501-826c-411e6636ea79
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column iso_code
+		dataType: string
+		lineageTag: 40df07f6-3d02-4336-8b80-245d5b166056
+		summarizeBy: none
+		sourceColumn: iso_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column co2_mt
+		dataType: double
+		formatString: #,0
+		lineageTag: 45584d76-8398-489f-b3de-cad1995b7874
+		summarizeBy: none
+		sourceColumn: co2_mt
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_2021
+		dataType: double
+		formatString: 0%
+		lineageTag: 6eaa57dd-c9cb-493e-ae29-04595541489e
+		summarizeBy: none
+		sourceColumn: share_2021
+
+		annotation SummarizationSetBy = Automatic
+
+	column per_capita
+		dataType: double
+		formatString: 0.0
+		lineageTag: 60366a7a-87b2-49ef-999f-688c96d7a6b6
+		summarizeBy: none
+		sourceColumn: per_capita
+
+		annotation SummarizationSetBy = Automatic
+
+	column population_m
+		dataType: double
+		formatString: #,0
+		lineageTag: 10f607db-523c-47fa-891d-b0932b24672d
+		summarizeBy: none
+		sourceColumn: population_m
+
+		annotation SummarizationSetBy = Automatic
+
+	column cumulative_mt
+		dataType: double
+		formatString: #,0
+		lineageTag: 9a973020-073c-4d9c-baa3-26962af5838d
+		summarizeBy: none
+		sourceColumn: cumulative_mt
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_cumulative
+		dataType: double
+		formatString: 0%
+		lineageTag: 95f21e13-2632-4c0d-810d-1cd57dcd4a65
+		summarizeBy: none
+		sourceColumn: share_cumulative
+
+		annotation SummarizationSetBy = Automatic
+
+	column co2_2000_mt
+		dataType: double
+		formatString: #,0
+		lineageTag: 563fb30f-3969-4fad-a9e6-30ad75d99766
+		summarizeBy: none
+		sourceColumn: co2_2000_mt
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_of_growth
+		dataType: double
+		formatString: 0%
+		lineageTag: fb1e40bf-8d8f-410b-9997-4b55a47698e8
+		summarizeBy: none
+		sourceColumn: share_of_growth
+
+		annotation SummarizationSetBy = Automatic
+
+	column peak_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 574c6371-0cb0-4bbc-a982-e8c58e318768
+		summarizeBy: none
+		sourceColumn: peak_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column peak_mt
+		dataType: double
+		formatString: #,0
+		lineageTag: dc53e37f-2fd1-4910-8212-8de1f8c09dfb
+		summarizeBy: none
+		sourceColumn: peak_mt
+
+		annotation SummarizationSetBy = Automatic
+
+	column change_from_peak
+		dataType: double
+		formatString: 0%
+		lineageTag: 5b113bdf-b5dd-444b-af62-e08d484f8e1e
+		summarizeBy: none
+		sourceColumn: change_from_peak
+
+		annotation SummarizationSetBy = Automatic
+
+	column rank_2021
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ea1ec29-03af-4816-b189-fff934ffc591
+		summarizeBy: none
+		sourceColumn: rank_2021
+
+		annotation SummarizationSetBy = Automatic
+
+	column rank_cumulative
+		dataType: int64
+		formatString: 0
+		lineageTag: 33447156-0fba-46eb-a98f-f56046e76625
+		summarizeBy: none
+		sourceColumn: rank_cumulative
+
+		annotation SummarizationSetBy = Automatic
+
+	column top10_2021
+		dataType: boolean
+		lineageTag: 4d82c2f3-140f-4eeb-920c-71be68977758
+		summarizeBy: none
+		sourceColumn: top10_2021
+
+		annotation SummarizationSetBy = Automatic
+
+	column top10_cumulative
+		dataType: boolean
+		lineageTag: 7b3a4ea4-83b0-4194-a901-fb9e2aece474
+		summarizeBy: none
+		sourceColumn: top10_cumulative
+
+		annotation SummarizationSetBy = Automatic
+
+	column large_country
+		dataType: boolean
+		lineageTag: a6b7ad63-c6a5-4ea6-b92f-3d360f4adb32
+		summarizeBy: none
+		sourceColumn: large_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column rank_per_capita_large
+		dataType: int64
+		formatString: 0
+		lineageTag: bff809d7-b8d7-48ff-913a-1b06ca6636e2
+		summarizeBy: none
+		sourceColumn: rank_per_capita_large
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Countries = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "countries.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"country", type text}, {"iso_code", type text}, {"co2_mt", type number}, {"share_2021", type number}, {"per_capita", type number}, {"population_m", type number}, {"cumulative_mt", type number}, {"share_cumulative", type number}, {"co2_2000_mt", type number}, {"share_of_growth", type number}, {"peak_year", Int64.Type}, {"peak_mt", type number}, {"change_from_peak", type number}, {"rank_2021", Int64.Type}, {"rank_cumulative", Int64.Type}, {"top10_2021", type logical}, {"top10_cumulative", type logical}, {"large_country", type logical}, {"rank_per_capita_large", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

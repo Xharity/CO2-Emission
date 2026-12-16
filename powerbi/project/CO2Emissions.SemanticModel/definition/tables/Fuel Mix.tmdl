@@ -1,0 +1,70 @@
+table 'Fuel Mix'
+	lineageTag: 99dbd6ef-0906-4699-96c2-1a1d6ae1f61a
+
+	measure 'Fuel Share' = SUM ( 'Fuel Mix'[share] )
+		formatString: 0%
+		displayFolder: Global
+		lineageTag: ae2d7a87-d39a-4877-88da-cb130d0e462b
+
+	measure 'Coal Share 2021' = CALCULATE ( [Fuel Share], 'Fuel Mix'[fuel] = "Coal", 'Fuel Mix'[year] = 2021 )
+		formatString: 0%
+		displayFolder: Global
+		lineageTag: 9a3560ce-3315-423a-9d36-24ca779f57ab
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: e5ad3434-c0d3-45a6-8f7e-f32b0bcacf4b
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column fuel
+		dataType: string
+		lineageTag: f7395cb4-b939-41d6-aca2-f6df4650118f
+		summarizeBy: none
+		sourceColumn: fuel
+		sortByColumn: fuel_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column fuel_order
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: bcf78b76-952b-4a97-8c11-c86d06a502f7
+		summarizeBy: none
+		sourceColumn: fuel_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column co2_bn
+		dataType: double
+		formatString: 0.0
+		lineageTag: bcf7503c-2da3-42d0-aa62-98a1afd018d4
+		summarizeBy: none
+		sourceColumn: co2_bn
+
+		annotation SummarizationSetBy = Automatic
+
+	column share
+		dataType: double
+		formatString: 0%
+		lineageTag: 01e1a6ed-09ea-4fdb-9c51-08a6eddda24e
+		summarizeBy: none
+		sourceColumn: share
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fuel Mix' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fuel_mix.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"year", Int64.Type}, {"fuel", type text}, {"fuel_order", Int64.Type}, {"co2_bn", type number}, {"share", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

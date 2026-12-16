@@ -1,0 +1,81 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Fluent2-CY26SU10",
+      "reportVersionAtImport": {
+        "visual": "2.11.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "CarbonEvergreenClear.json",
+      "reportVersionAtImport": {
+        "visual": "2.11.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Fluent2-CY26SU10",
+          "path": "BaseThemes/Fluent2-CY26SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "CarbonEvergreenClear.json",
+          "path": "CarbonEvergreenClear.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "bg_globalemiss001.png",
+          "path": "bg_globalemiss001.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_whoemits00002.png",
+          "path": "bg_whoemits00002.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_perperson0003.png",
+          "path": "bg_perperson0003.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_decoupling004.png",
+          "path": "bg_decoupling004.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_findingsact05.png",
+          "path": "bg_findingsact05.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  },
+  "linguisticSchemaSyncVersion": 2
+}
